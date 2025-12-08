@@ -1,0 +1,77 @@
+#include <stdio.h>
+
+#define MAX 10
+
+int main() {
+    char queue[MAX][20];
+    int front = -1, rear = -1;
+    int choice;
+
+    while (1) {
+        printf("\n--- CAR WASH QUEUE SYSTEM ---\n");
+        printf("1. Add Car to Queue\n");
+        printf("2. Wash Next Car\n");
+        printf("3. Display Queue\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        /* ADD CAR */
+        if (choice == 1) {
+            if (rear == MAX - 1) {
+                printf("Queue is full! No space for more cars.\n");
+            } else {
+                char car[20];
+                printf("Enter car number/name: ");
+                scanf("%s", car);
+
+                /* copy manually without strcpy */
+                if (front == -1) front = 0;
+                rear++;
+
+                int i = 0;
+                while (car[i] != '\0') {
+                    queue[rear][i] = car[i];
+                    i++;
+                }
+                queue[rear][i] = '\0';
+
+                printf("%s added to the queue.\n", car);
+            }
+        }
+
+        /* WASH CAR */
+        else if (choice == 2) {
+            if (front == -1 || front > rear) {
+                printf("No cars to wash.\n");
+            } else {
+                printf("Washing car: %s\n", queue[front]);
+                front++;
+
+                if (front > rear) {
+                    front = rear = -1;
+                }
+            }
+        }
+        else if (choice == 3) {
+            if (front == -1) {
+                printf("No cars waiting.\n");
+            } else {
+                printf("Cars waiting in queue:\n");
+                int i = front;
+                while (i <= rear) {
+                    printf("%s\n", queue[i]);
+                    i++;
+                }
+            }
+        }
+        else if (choice == 4) {
+            printf("Exited.\n");
+            return 0;
+        }
+
+        else {
+            printf("Invalid choice!\n");
+        }
+    }
+}
